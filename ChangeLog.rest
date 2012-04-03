@@ -1,4 +1,3 @@
-
 0.20 ::
  
  fix preprocessing ## with macro argument.
@@ -187,7 +186,7 @@
  (Ada) pointer cast is translated to use Ada.Unchecked_Conversion.
  (Ada) macro renaming iem of struct/union is translated to inline function.
 
-0.03 :::
+0.03 ::
  
  ok for gc.h (Boehm GC).
  #pragma GCC poison is parsed.
