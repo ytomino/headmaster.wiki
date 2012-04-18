@@ -1,5 +1,112 @@
-My build log of version 0.20 ::
+My build log of version 0.20 with GMP, MPFR installed by Homebrew ::
+
+ % make WITH_GMP=~/Applications/Homebrew/Cellar/gmp/5.0.4/ WITH_MPFR=~/Applications/Homebrew/Cellar/mpfr/3.1.0/
+ make -C ../lib/gmp install DESTDIR=/Users/yt/projects/headmaster/main/build WITH=gmp,mpfr
+ make -C source install
+ **** GMP ****
+ make -f makefile-gmp install
+ mkdir build
+ gcc -c -isystem "/Users/yt/Applications/Homebrew/lib/ocaml"  -I/Users/yt/Applications/Homebrew/Cellar/gmp/5.0.4//include -O2 -W -Wall -o build/gmp_stub.o gmp_stub.c
+ ocamlc -c -I build -w Aer -o build/gmp.cmi gmp.mli
+ ocamlc -c -I build -w Aer -o build/gmp_pp.cmo gmp_pp.ml
+ ocamlc -c -I build -w Aer -o build/gmp_pp_install.cmo gmp_pp_install.ml
+ ocamlc -c -I build -w Aer -o build/gmp.cmo gmp.ml
+ ocamlopt -c -I build -w Aer -o build/gmp.cmx gmp.ml
+ ocamlopt -c -I build -w Aer -o build/gmp_pp.cmx gmp_pp.ml
+ cd build && ocamlmklib -ocamlc ocamlc -ocamlopt ocamlopt -o gmp -oc mlgmp gmp_stub.o gmp.cmo gmp_pp.cmo gmp_pp_install.cmo gmp.cmx gmp_pp.cmx  -L/Users/yt/Applications/Homebrew/Cellar/gmp/5.0.4//lib -lgmp
+ mkdir /Users/yt/projects/headmaster/main/build
+ cp build/gmp.cmi /Users/yt/projects/headmaster/main/build ; cp build/gmp_pp.cmi /Users/yt/projects/headmaster/main/build ; cp build/gmp_pp_install.cmi /Users/yt/projects/headmaster/main/build ; echo > /dev/null
+ cp build/gmp.cma /Users/yt/projects/headmaster/main/build
+ mkdir /Users/yt/projects/headmaster/main/build/stublibs
+ cp build/dllmlgmp.so /Users/yt/projects/headmaster/main/build/stublibs
+ cp build/gmp.a /Users/yt/projects/headmaster/main/build
+ cp build/gmp.cmxa /Users/yt/projects/headmaster/main/build
+ cp build/libmlgmp.a /Users/yt/projects/headmaster/main/build
+ **** MPFR ****
+ make -f makefile-mpfr install
+ gcc -c -isystem "/Users/yt/Applications/Homebrew/lib/ocaml"  -I/Users/yt/Applications/Homebrew/Cellar/gmp/5.0.4//include -I/Users/yt/Applications/Homebrew/Cellar/mpfr/3.1.0//include -O2 -W -Wall -o build/mpfr_stub.o mpfr_stub.c
+ ocamlc -c -I build -w Aer -o build/mpfr.cmi mpfr.mli
+ ocamlc -c -I build -w Aer -o build/mpfr_pp.cmo mpfr_pp.ml
+ ocamlc -c -I build -w Aer -o build/mpfr_pp_install.cmo mpfr_pp_install.ml
+ ocamlc -c -I build -w Aer -o build/mpfr.cmo mpfr.ml
+ ocamlopt -c -I build -w Aer -o build/mpfr.cmx mpfr.ml
+ ocamlopt -c -I build -w Aer -o build/mpfr_pp.cmx mpfr_pp.ml
+ cd build && ocamlmklib -ocamlc ocamlc -ocamlopt ocamlopt -o mpfr -oc mlmpfr mpfr_stub.o mpfr.cmo mpfr_pp.cmo mpfr_pp_install.cmo mpfr.cmx mpfr_pp.cmx  -L/Users/yt/Applications/Homebrew/Cellar/gmp/5.0.4//lib -L/Users/yt/Applications/Homebrew/Cellar/mpfr/3.1.0//lib -lmpfr
+ mkdir /Users/yt/projects/headmaster/main/build
+ mkdir: /Users/yt/projects/headmaster/main/build: File exists
+ make[3]: [install] Error 1 (ignored)
+ cp build/mpfr.cmi /Users/yt/projects/headmaster/main/build ; cp build/mpfr_pp.cmi /Users/yt/projects/headmaster/main/build ; cp build/mpfr_pp_install.cmi /Users/yt/projects/headmaster/main/build ; echo > /dev/null
+ cp build/mpfr.cma /Users/yt/projects/headmaster/main/build
+ mkdir /Users/yt/projects/headmaster/main/build/stublibs
+ mkdir: /Users/yt/projects/headmaster/main/build/stublibs: File exists
+ make[3]: [install] Error 1 (ignored)
+ cp build/dllmlmpfr.so /Users/yt/projects/headmaster/main/build/stublibs
+ cp build/mpfr.a /Users/yt/projects/headmaster/main/build
+ cp build/mpfr.cmxa /Users/yt/projects/headmaster/main/build
+ cp build/libmlmpfr.a /Users/yt/projects/headmaster/main/build
+ make -C ../lib/unicode install DESTDIR=/Users/yt/projects/headmaster/main/build
+ make -C source install
+ mkdir build
+ ocamlc -c -I build -w Aer -o build/unicode.cmi unicode.mli
+ ocamlc -c -I build -w Aer -o build/unicode.cmo unicode.ml
+ ocamlc -a -o build/unicode.cma build/unicode.cmo
+ ocamlopt -c -I build -w Aer -o build/unicode.cmx unicode.ml
+ ocamlopt -a -o build/unicode.cmxa build/unicode.cmx
+ mkdir /Users/yt/projects/headmaster/main/build
+ mkdir: /Users/yt/projects/headmaster/main/build: File exists
+ make[2]: [install] Error 1 (ignored)
+ cp build/unicode.cmi /Users/yt/projects/headmaster/main/build ; echo > /dev/null
+ cp build/unicode.cma /Users/yt/projects/headmaster/main/build
+ cp build/unicode.a /Users/yt/projects/headmaster/main/build
+ cp build/unicode.cmxa /Users/yt/projects/headmaster/main/build
+ make -C ../lib/ocamlmake install DESTDIR=/Users/yt/projects/headmaster/main/build
+ make -C source install
+ mkdir build
+ ocamlopt -c -w Aer -o build/ocamlmake.cmx ocamlmake.ml
+ ocamlopt -o build/ocamlmake unix.cmxa build/ocamlmake.cmx
+ mkdir -p /Users/yt/projects/headmaster/main/build
+ install build/ocamlmake /Users/yt/projects/headmaster/main/build
+ build/ocamlmake -o headmaster -O -g -w Aer -D build -L build -I../source -I../source/ada main.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/ada_format.cmx ../source/ada/ada_format.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/position.cmx ../source/position.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/value.cmx ../source/value.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_semantics.cmx ../source/c_semantics.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_semantics_naming.cmx ../source/c_semantics_naming.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/hexadecimal.cmx ../source/hexadecimal.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/triming.cmx ../source/triming.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/ada_naming.cmx ../source/ada/ada_naming.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_semantics_dependency.cmx ../source/c_semantics_dependency.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_semantics_finding.cmx ../source/c_semantics_finding.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/ada_translator.cmx ../source/ada/ada_translator.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/known_errors.cmx ../source/known_errors.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_analyzer_errors.cmx ../source/c_analyzer_errors.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_semantics_typing.cmx ../source/c_semantics_typing.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_syntax.cmx ../source/c_syntax.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_syntax_traversing.cmx ../source/c_syntax_traversing.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_analyzer.cmx ../source/c_analyzer.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_define_parser_errors.cmx ../source/c_define_parser_errors.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_lexical.cmx ../source/c_lexical.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_parser_errors.cmx ../source/c_parser_errors.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_syntax_firstset.cmx ../source/c_syntax_firstset.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/lazyList.cmx ../source/lazyList.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_parser.cmx ../source/c_parser.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_lexical_scanner.cmx ../source/c_lexical_scanner.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_preprocessor_errors.cmx ../source/c_preprocessor_errors.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_preprocessor.cmx ../source/c_preprocessor.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_define_parser.cmx ../source/c_define_parser.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_scanner_errors.cmx ../source/c_scanner_errors.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/input.cmx ../source/input.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/c_scanner.cmx ../source/c_scanner.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/commandLine.cmx ../source/commandLine.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/environment.cmx ../source/environment.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/environment_gcc.cmx ../source/environment_gcc.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/version.cmx ../source/version.ml
+ ocamlopt.opt -c -g -w Aer -I build -o build/main.cmx main.ml
+ ocamlopt.opt -g -o headmaster -I build build/ada_format.cmx build/position.cmx build/value.cmx build/c_semantics.cmx build/c_semantics_naming.cmx build/hexadecimal.cmx build/triming.cmx build/ada_naming.cmx build/c_semantics_dependency.cmx build/c_semantics_finding.cmx build/ada_translator.cmx build/known_errors.cmx build/c_analyzer_errors.cmx build/c_semantics_typing.cmx build/c_syntax.cmx build/c_syntax_traversing.cmx build/c_analyzer.cmx build/c_define_parser_errors.cmx build/c_lexical.cmx build/c_parser_errors.cmx build/c_syntax_firstset.cmx build/lazyList.cmx build/c_parser.cmx build/c_lexical_scanner.cmx build/c_preprocessor_errors.cmx build/c_preprocessor.cmx build/c_define_parser.cmx build/c_scanner_errors.cmx build/input.cmx build/c_scanner.cmx build/commandLine.cmx build/environment.cmx unix.cmxa build/environment_gcc.cmx build/version.cmx gmp.cmxa mpfr.cmxa bigarray.cmxa unicode.cmxa build/main.cmx
+
+My build log of version 0.20 with GMP, MPFR, MPC installed in /usr/local ::
  
+ % make
  make -C ../lib/gmp install DESTDIR=/Users/yt/projects/headmaster/main/build
  make -C source install
  **** GMP ****
