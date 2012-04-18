@@ -1,4 +1,4 @@
-My build log of version 0.20 with GMP, MPFR installed by Homebrew ::
+My build log of version 0.21 with GMP, MPFR installed by Homebrew ::
 
  % make WITH_GMP=~/Applications/Homebrew/Cellar/gmp/5.0.4/ WITH_MPFR=~/Applications/Homebrew/Cellar/mpfr/3.1.0/
  make -C ../lib/gmp install DESTDIR=/Users/yt/projects/headmaster/main/build WITH=gmp,mpfr
