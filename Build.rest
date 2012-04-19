@@ -1,11 +1,11 @@
 My cloning log and ``ls -R`` ::
 
- % git clone git@github.com:ytomino/headmaster.git --recursive
+ % git clone git://github.com/ytomino/headmaster.git --recursive -b devel-0.21
  Cloning into 'headmaster'...
  remote: Counting objects: 499, done.
  remote: Compressing objects: 100% (171/171), done.
  remote: Total 499 (delta 300), reused 491 (delta 292)
- Receiving objects: 100% (499/499), 280.14 KiB | 125 KiB/s, done.
+ Receiving objects: 100% (499/499), 280.14 KiB | 176 KiB/s, done.
  Resolving deltas: 100% (300/300), done.
  Submodule 'lib/gmp' (git://github.com/ytomino/gmp-ocaml.git) registered for path 'lib/gmp'
  Submodule 'lib/ocamlmake' (git://github.com/ytomino/ocamlmake.git) registered for path 'lib/ocamlmake'
@@ -14,9 +14,9 @@ My cloning log and ``ls -R`` ::
  remote: Counting objects: 188, done.
  remote: Compressing objects: 100% (131/131), done.
  remote: Total 188 (delta 121), reused 123 (delta 56)
- Receiving objects: 100% (188/188), 78.60 KiB | 140 KiB/s, done.
+ Receiving objects: 100% (188/188), 78.60 KiB | 98 KiB/s, done.
  Resolving deltas: 100% (121/121), done.
- Submodule path 'lib/gmp': checked out '64265e04728f5d93b66d46e98fa888ba6c82b448'
+ Submodule path 'lib/gmp': checked out '5e01593b7815063310dd5d38caeef3375086f477'
  Cloning into 'lib/ocamlmake'...
  remote: Counting objects: 17, done.
  remote: Compressing objects: 100% (13/13), done.
@@ -31,222 +31,104 @@ My cloning log and ``ls -R`` ::
  Receiving objects: 100% (53/53), 14.16 KiB, done.
  Resolving deltas: 100% (23/23), done.
  Submodule path 'lib/unicode': checked out 'b374bf90045e56d78014d1f8773785081913193d'
+ % cd headmaster/
  % rm -rf .git # delete noise
  % ls -R
- demo
- lib
- main
- pragma.rst
- readme.rst
- source
+ demo       lib        main       pragma.rst readme.rst source
  
  ./demo:
- analyzer
- c-lib.h
- cc.h
- environment
- hmcpp
- makefile
- mingw-ansi.h
- mingw-wide.h
- parser
- posix.h
- preprocessor
- scanner
- translator
- use-cairo.h
- use-expat.h
- use-gc.h
- use-gmp.h
- use-iconv.h
- use-openssl.h
- use-png.h
- use-readline.h
- use-xml.h
- use-yaml.h
- use-zlib.h
+ analyzer       makefile       preprocessor   use-gc.h       use-readline.h
+ c-lib.h        mingw-ansi.h   scanner        use-gmp.h      use-xml.h
+ cc.h           mingw-wide.h   translator     use-iconv.h    use-yaml.h
+ environment    parser         use-cairo.h    use-openssl.h  use-zlib.h
+ hmcpp          posix.h        use-expat.h    use-png.h
  
  ./demo/analyzer:
- makefile
- myocamlbuild.ml
- test_analyzer.ml
+ makefile         myocamlbuild.ml  test_analyzer.ml
  
  ./demo/environment:
- makefile
- myocamlbuild.ml
- test_environment.ml
+ makefile            myocamlbuild.ml     test_environment.ml
  
  ./demo/hmcpp:
- hmcpp.ml
- makefile
- myocamlbuild.ml
+ hmcpp.ml        makefile        myocamlbuild.ml
  
  ./demo/parser:
- example_objc.m
- example_windows.c
- makefile
- myocamlbuild.ml
- test_parser.ml
- testcase001.c
- testcase002.c
- testcase003.c
- testcase004.c
- testcase005.c
+ example_objc.m    myocamlbuild.ml   testcase002.c     testcase005.c
+ example_windows.c test_parser.ml    testcase003.c
+ makefile          testcase001.c     testcase004.c
  
  ./demo/preprocessor:
- makefile
- myocamlbuild.ml
- test_preprocessor.ml
+ makefile             myocamlbuild.ml      test_preprocessor.ml
  
  ./demo/scanner:
- makefile
- myocamlbuild.ml
- test_scanner.ml
+ makefile        myocamlbuild.ml test_scanner.ml
  
  ./demo/translator:
- makefile
- myocamlbuild.ml
- test_translator.ml
- testcase001-sub.h
- testcase001.h
- testcase002-sub.h
- testcase002.h
- testcase003-sub.h
- testcase003.h
- testcase004.h
- testcase005.h
- testcase006.h
- testcase007.h
- testcase008.h
- testcase009.h
+ makefile           testcase001.h      testcase003.h      testcase007.h
+ myocamlbuild.ml    testcase002-sub.h  testcase004.h      testcase008.h
+ test_translator.ml testcase002.h      testcase005.h      testcase009.h
+ testcase001-sub.h  testcase003-sub.h  testcase006.h
  
  ./lib:
- gmp
- ocamlmake
- unicode
+ gmp       ocamlmake unicode
  
  ./lib/gmp:
- examples
- makefile
- readme.rst
- source
+ examples   makefile   readme.rst source
  
  ./lib/gmp/examples:
- makefile
- mlgmp
- test_conv.ml
- test_marshal.ml
- test_sig.ml
- test_supplied.ml
+ makefile         test_conv.ml     test_sig.ml
+ mlgmp            test_marshal.ml  test_supplied.ml
  
  ./lib/gmp/examples/mlgmp:
- creal.ml
- creal.mli
- essai.ml
- gmp2mlgmp.ml
- readme.mlgmp.txt
- readme.txt
- test_creal.ml
- test_mlgmp.ml
- test_suite.ml
+ creal.ml         gmp2mlgmp.ml     test_creal.ml
+ creal.mli        readme.mlgmp.txt test_mlgmp.ml
+ essai.ml         readme.txt       test_suite.ml
  
  ./lib/gmp/source:
- gmp.ml
- gmp.mli
- gmp_pp.ml
- gmp_pp_install.ml
- gmp_stub.c
- gmp_stub.h
- makefile
- makefile-gmp
- makefile-mpc
- makefile-mpfr
- mpc.ml
- mpc.mli
- mpc_pp.ml
- mpc_pp_install.ml
- mpc_stub.c
- mpc_stub.h
- mpfr.ml
- mpfr.mli
- mpfr_pp.ml
- mpfr_pp_install.ml
- mpfr_stub.c
- mpfr_stub.h
+ gmp.ml             makefile           mpc_pp.ml          mpfr_pp.ml
+ gmp.mli            makefile-gmp       mpc_pp_install.ml  mpfr_pp_install.ml
+ gmp_pp.ml          makefile-mpc       mpc_stub.c         mpfr_stub.c
+ gmp_pp_install.ml  makefile-mpfr      mpc_stub.h         mpfr_stub.h
+ gmp_stub.c         mpc.ml             mpfr.ml
+ gmp_stub.h         mpc.mli            mpfr.mli
  
  ./lib/ocamlmake:
- makefile
- source
- test
+ makefile source   test
  
  ./lib/ocamlmake/source:
- makefile
- ocamlmake.ml
+ makefile     ocamlmake.ml
  
  ./lib/ocamlmake/test:
  makefile
  
  ./lib/unicode:
- examples
- makefile
- readme.rst
- source
+ examples   makefile   readme.rst source
  
  ./lib/unicode/examples:
- makefile
- test.ml
+ makefile test.ml
  
  ./lib/unicode/source:
- makefile
- unicode.ml
- unicode.mli
+ makefile    unicode.ml  unicode.mli
  
  ./main:
- headmaster.1.rst
- main.ml
- makefile
- myocamlbuild.ml
+ headmaster.1.rst main.ml          makefile         myocamlbuild.ml
  
  ./source:
- ada
- c_analyzer.ml
- c_analyzer_errors.ml
- c_define_parser.ml
- c_define_parser_errors.ml
- c_lexical.ml
- c_lexical_output.ml
- c_lexical_scanner.ml
- c_parser.ml
- c_parser_errors.ml
- c_preprocessor.ml
- c_preprocessor_errors.ml
- c_scanner.ml
- c_scanner_errors.ml
- c_semantics.ml
- c_semantics_dependency.ml
- c_semantics_finding.ml
- c_semantics_naming.ml
- c_semantics_typing.ml
- c_syntax.ml
- c_syntax_firstset.ml
- c_syntax_traversing.ml
- commandLine.ml
- environment.ml
- environment_gcc.ml
- hexadecimal.ml
- input.ml
- known_errors.ml
- lazyList.ml
- position.ml
- triming.ml
- value.ml
- value_ocaml.ml
- version.ml
+ ada                       c_scanner.ml              environment_gcc.ml
+ c_analyzer.ml             c_scanner_errors.ml       hexadecimal.ml
+ c_analyzer_errors.ml      c_semantics.ml            input.ml
+ c_define_parser.ml        c_semantics_dependency.ml known_errors.ml
+ c_define_parser_errors.ml c_semantics_finding.ml    lazyList.ml
+ c_lexical.ml              c_semantics_naming.ml     position.ml
+ c_lexical_output.ml       c_semantics_typing.ml     triming.ml
+ c_lexical_scanner.ml      c_syntax.ml               value.ml
+ c_parser.ml               c_syntax_firstset.ml      value_ocaml.ml
+ c_parser_errors.ml        c_syntax_traversing.ml    version.ml
+ c_preprocessor.ml         commandLine.ml
+ c_preprocessor_errors.ml  environment.ml
  
  ./source/ada:
- ada_format.ml
- ada_naming.ml
- ada_translator.ml
+ ada_format.ml     ada_naming.ml     ada_translator.ml
 
 My build log of version 0.21 with GMP, MPFR installed by Homebrew (MPC is no longer required.) ::
 
