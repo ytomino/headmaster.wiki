@@ -206,131 +206,131 @@ inline関数として書き直せない例。
 なんで ``(V) << 8`` ではダメなんでしょうか……。
 私には理解できません。
 
-インライン関数
-************
+いいからインライン関数を使え
+***********************
 
 inlineの代わり(文)
 ++++++++++++++++
 
--------- !c
-#define funcAB(a, b) do { funcA(a); funcB(b); } while(0)
---------
+::
 
-最後の";"が無いのがポイント。
+ #define funcAB(a, b) do { funcA(a); funcB(b); } while(0)
+
+最後の ``;`` が無いのがポイント。
 ところで折角C言語にもinlineが入ったんですから全面的に書き直しましょうよ……。
 
 セミコロンが余計 (少し酷い例)
 +++++++++++++++++++++++++
 
--------- !c
-#define funcAB(a, b) do { funcA(a); funcB(b); } while(0);
---------
+::
+
+ #define funcAB(a, b) do { funcA(a); funcB(b); } while(0);
 
 if文で使うとelseが続けられなくなります。
-ところで折角C言語にもinlineが(ry
+inline関数ならこんなミスもしないのに……。
 
 既存関数のインラインバージョン
 +++++++++++++++++++++++++
 
--------- !c
-extern int add10(int a);
-#define add10(a) ((a) + 10)
---------
+::
+
+ extern int add10(int a);
+ #define add10(a) ((a) + 10)
 
 関数アドレスも取りたいけれど、インライン展開もしたいという使い方ですね。
 引数ありマクロを引数なしで使うと展開されないことを利用しています。
-ところでgccならインライン関数をextern inlineで宣言できますよ……。
+ところでgccならインライン関数をextern inlineで宣言すれば、同様の効果を得られますよ。
 
 乗っ取り (酷いと思いますよええ)
 ++++++++++++++++++++++++++
 
--------- !c
-void f(void);
-void custom_f(void);
-#define f custom_f
---------
+::
+
+ void f(void);
+ void custom_f(void);
+ #define f custom_f
 
 何らかの追加処理が必要なときに既存関数を乗っ取る方法。
 正統なやり方としては、ちゃんと元関数にフックを仕掛けられるようにしてもらうべきですね。
 こんなので済ましていたら絶対漏れが出ます。
+mainを乗っ取るのが最凶パターン。SDLなど。
 
 宣言絡み
 *******
 
-型
-++
+型(実は酷い)
++++++++++++
 
--------- !c
-#define T int
---------
+::
+
+ #define T int
 
 割と見ますが、やっぱりこの時点でかなり酷いことは確かです。
 typedefを使いましょう。
 
-----
-
 型修飾のみ (仕方ないんだろうなあ……)
 ++++++++++++++++++++++++++++++
 
--------- !c
-#define CONST const
---------
+::
 
-constのないコンパイラに対応してくれてるんでしょうね……。
+ #define CONST const
+
+constのない古いコンパイラに対応してくれてるんでしょうね……。
 constなら最近はサポートしてないコンパイラなんて無いでしょうから直接constと書け、で済みますが、restrictなんかは、まあ、同情できなくもないです。
 でも暗黙のintルールが絡んだりすると迷惑なマクロには違いなく。
-complex.hの[!c;#define complex _Complex]はcomplexを直接予約語にしたくないがためにわざわざこれをやってるパターン。
+complex.hの ``#define complex _Complex`` はcomplexを直接予約語にしたくないがためにわざわざこれをやってるパターン。
 
 型修飾を行う関数マクロ (仕方ないんだろうなあ……)
 ++++++++++++++++++++++++++++++++++++++++
 
--------- !c
-#define CONST(T) const T
---------
+::
+
+ #define CONST(T) const T
 
 用途としては同上。
 関数宣言に__stdcallを付加したり、いろいろ。
-基本的にはソースを読みにくくしてるだけと思われます。わざわざ関数マクロにしなくても、上の引数なしのパターンにできるならそっちの方がマシな気がします。主観。何よりトランスレータにとっては引数なしの方が扱いやすいので……。
+基本的にはソースを読みにくくしてるだけと思われます。わざわざ関数マクロにしなくても、上の引数なしのパターンにできるならそっちの方がマシな気がします。何よりトランスレータにとっては引数なしの方が扱いやすいので……。
 
 ポインタ (酷い例)
 +++++++++++++++
 
--------- !c
-#define T int *
---------
+::
 
-declaration-specifiersに収まってない例。
-こんなの説明したくないんですが……[!c;T a, b;]という風に使うとですね……。
-気づきにくいだけ罠になります。
-typedefを使いましょう。
+ #define T int *
 
 C言語の構文を理解しているかの有名な踏み絵。
+
+declaration-specifiersに収まってません。
+こんなの説明したくないんですが…… ``T a, b;`` という風に使うとですね……。
+気づきにくいだけ罠になります。
+typedefを使いましょう。
 
 記憶クラス
 ++++++++
 
--------- !c
-#define EXTERN extern
---------
+::
+
+ #define EXTERN extern
 
 ライブラリ本体のソースを.dllとしてコンパイルするときは__declspec(dllexport)に#defineし直して使ったり。
 
 Windows以外で__declspec (できれば避けたほうが……)
 ++++++++++++++++++++++++++++++++++++++++++++
 
--------- !c
-... //特に#ifとかはなし
-#define IMPORT __declspec(dllimport)
---------
+::
+ 
+ ... //特に#ifとかはなし
+ #define IMPORT __declspec(dllimport)
 
-実際には使われてなかったりします。ごくまれにあったりする。
+マクロだけあって実際には使われてなかったりします。
+ごくまれにあったりする。
 
 仮引数リスト (絶句)
 +++++++++++++++++
 
--------- !c
-#define PARAMS bool a, const char * b, int c
---------
+::
+
+ #define PARAMS bool a, const char * b, int c
 
 あるんですよ……これが……。
 条件コンパイルによって引数を増減させるようなデザインはやらないでくださいね……。型を変えたいだけならtypedefで充分ですし。
@@ -341,26 +341,24 @@ Windows以外で__declspec (できれば避けたほうが……)
 オブジェクトの別名
 +++++++++++++++
 
--------- !c
-#define THOSE_VALUE 100
-...
-#define THESE_VALUE THOSE_VALUE
---------
+::
+
+ #define THOSE_VALUE 100
+ ...
+ #define THESE_VALUE THOSE_VALUE
 
 別の関数やマクロに別名を与える例。
 繰り返しますがtypedef, enum, const, インライン関数で代替できるものはそちらを使ってください……。
 
---------------------
-
 構造体の要素の別名 (仕方ないんだろうなあ……でも酷いと思う)
 ++++++++++++++++++++++++++++++++++++++++++++++++
 
--------- !c
-struct S {
-    int the_field_name;
-};
-#define old_field_name the_field_name
---------
+::
+
+ struct S {
+     int the_field_name;
+ };
+ #define old_field_name the_field_name
 
 実際の構造は変化させつつも互換性を保つ目的ですね。
 広く使われていて今更アクセサ関数を使ってもらうようにできないなど、理由はありそうですが、こんなことを続けていてもそのうち破綻しそうな……。
@@ -368,23 +366,24 @@ struct S {
 条件コンパイル漏れ (少し酷い例)
 ++++++++++++++++++++++++++
 
--------- !c
-#ifdef HAS_THOSE
-#define THOSE_VALUE 100
-#endif
-...
-#define THESE_VALUE THOSE_VALUE
---------
+::
+
+ #ifdef HAS_THOSE
+ #define THOSE_VALUE 100
+ #endif
+ ...
+ #define THESE_VALUE THOSE_VALUE
 
 元のやつが条件によっては定義されないのに、別名は常に定義される。
 結構あるんです……。
 
-* 元のやつが宣言されたヘッダを#includeしてない (少し酷い例)
+元のやつが宣言されたヘッダを#includeしてない (少し酷い例)
++++++++++++++++++++++++++++++++++++++++++++++++++
 
--------- !c
-... //THOSE_VALUEは別ヘッダ
-#define THESE_VALUE THOSE_VALUE
---------
+::
+
+ ... //THOSE_VALUEは別ヘッダ
+ #define THESE_VALUE THOSE_VALUE
 
 上のバリエーション。
 常にふたつセットで#includeを書いていたりして気付かないことも多いと思います。
@@ -394,15 +393,13 @@ struct S {
 スペルミス (問題外)
 ++++++++++++++++
 
--------- !c
-#define LONG_NAME_MACRO 100
-...
-#define SHORT_ALIAS LONG_NAMAE_MACRO
---------
+::
+
+ #define LONG_NAME_MACRO 100
+ ...
+ #define SHORT_ALIAS LONG_NAMAE_MACRO
 
 いろいろ大量に宣言しているヘッダーの場合、全部確認されてないことも多く……以下略。
-
-------
 
 言語機能を追加！？
 ***************
@@ -410,9 +407,9 @@ struct S {
 定数の型修飾
 ++++++++++
 
--------- !c
-#define _T(text) L##text
---------
+::
+
+ #define _T(text) L##text
 
 windows.hの有名なやつですね。
 他には整数定数にULLをくっつけたり等。
@@ -420,9 +417,9 @@ windows.hの有名なやつですね。
 static assert
 +++++++++++++
 
--------- !c
-#define static_assert(a) typedef int SA##__LINE__ [a ? 1 : -1];
---------
+::
+
+ #define static_assert(a) typedef int SA##__LINE__ [a ? 1 : -1];
 
 中身はなんでもいいんですが、要するに0を渡したらコンパイルエラーになるコードですね。
 
