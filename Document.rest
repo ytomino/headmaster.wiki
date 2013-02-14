@@ -250,19 +250,25 @@ License
 Links
 *****
 
-* 先達プロジェクト
+先達プロジェクト
++++++++++++++
 
-- [http://www.swig.org/;SWIG]
+`SWIG <http://www.swig.org/>`_
   C/C++のソースファイルと専用のインターフェース定義ファイルから、各種スクリプト言語に向けたスタブを生成してくれるツールです。
-  [http://www.swig.org/compare.html;対応言語にModula-3がある]のが謎。(これのみCライブラリを直接呼び出せるネイティブランゲージ。他はスクリプト言語だったりVM向けだったり)
-- [http://libre.adacore.com/libre/tools/gnat-gpl-edition/;GNAT GPL Edition]
-  これに含まれるgccは、[http://www.adacore.com/wp-content/files/auto_update/gnat-unw-docs/html/gnat_ugn_27.html;-fdump-ada-specオプション]を指定することで、C/C++のヘッダーファイルからAdaのspecを出力することができます。([http://gcc.gnu.org/;GNU本家]には取り込まれていません)
+  対応言語に `Modula-3がある <http://www.swig.org/compare.html>`_ のが謎。
+  これのみCライブラリを直接呼び出せるネイティブランゲージ。他はスクリプト言語だったりVM向けだったり
+  ……と思ってたらDとか追加されてるし。
+
+`GNAT GPL Edition <http://libre.adacore.com/libre/tools/gnat-gpl-edition/>`_
+  これに含まれるgccは、 `-fdump-ada-specオプション <http://www.adacore.com/wp-content/files/auto_update/gnat-unw-docs/html/gnat_ugn_27.html>`_ を指定することで、C/C++のヘッダーファイルからAdaのspecを出力することができます。
+  ( `GNU本家 <http://gcc.gnu.org/>`_ には取り込まれていません)
   現時点では実用には耐えないと判断しました。将来的には私が"headmaster"に費やした労力は全て無駄だった……ということになるかもしれません……。
-- [http://hal.cs.berkeley.edu/cil/;CIL]
+
+`CIL <http://hal.cs.berkeley.edu/cil/>`_
   C言語を解析するライブラリ。
   "headmaster"ではトランスレータの都合上CILを使うことはしませんでしたが、優れたツールです。
-  [http://hal.cs.berkeley.edu/cil/cil016.html;Who Says C is Simple?]は必読。
-- [http://mcpp.sourceforge.net/index.html;MCPP]
+  `Who Says C is Simple? <http://hal.cs.berkeley.edu/cil/cil016.html>`_ は必読。
+
+`MCPP <http://mcpp.sourceforge.net/index.html>`_
   精度の高いCプリプロセッサ。
   ドキュメントに書かれている愚痴と提案は必読。
-
