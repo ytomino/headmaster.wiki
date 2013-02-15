@@ -239,10 +239,10 @@ Links
   ( `GNU本家 <http://gcc.gnu.org/>`_ には取り込まれていません)
   現時点では実用には耐えないと判断しました。将来的には私が"headmaster"に費やした労力は全て無駄だった……ということになるかもしれません……。
 
-`CIL <http://hal.cs.berkeley.edu/cil/>`_
+`CIL <http://kerneis.github.com/cil/>`_
   C言語を解析するライブラリ。
   "headmaster"ではトランスレータの都合上CILを使うことはしませんでしたが、優れたツールです。
-  `Who Says C is Simple? <http://hal.cs.berkeley.edu/cil/cil016.html>`_ は必読。
+  `Who Says C is Simple? <http://kerneis.github.com/cil/doc/html/cil/cil016.html>`_ は必読。
 
 Cプリプロセッサ
 +++++++++++++
