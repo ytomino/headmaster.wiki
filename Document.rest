@@ -29,33 +29,7 @@ Target Languages
 "headmaster"は、外部呼び出しのために専用のスタブを必要としない、所謂ネイティブランゲージを対象とします。
 スタティックリンクができて、外部呼び出しの構文が用意されていて、Cの全ての型を扱える言語であれば、ターゲット言語としては申し分ありません。(理論上は)
 
-* 理論上対応できそうな処理系
-
-- Ada
--- [http://gcc.gnu.org/;gcc]
--- [delete;Aonix ObjectAda]*
--- [delete;IBM Rational]*
-- Pascal
--- [delete;Delphi]*
--- [delete;FreePascal]
--- [delete;gpc]
-- Modula-2
--- [delete;[http://www.thefreecountry.com/compilers/modula2.shtml;many compilers...]]
-- Modula-3
--- [delete;[http://modula3.elegosoft.com/cm3/;Ciritcal Mass Modula-3]]
-- Fortran
--- [delete;gcc]
--- [delete;Intel Fortran Compiler]*
-- BASIC
--- [delete;F-BASIC for Windows]*
--- [delete;Visual Basic for MS-DOS]*
-- D
--- [delete;Digital Mars D]
--- [delete;gdc]
-
-だらだらとCライブラリを直接呼び出せる処理系を並べてはいますが、消し線が引かれているものは未実装です。(よーするに現在対応しているのはgcc Adaだけです)
-
-[small;* ... commercial compiler]
+予定というか妄想としてはDとかFortranとか対応したいです。
 
 実際に対応している処理系
 ++++++++++++++++++++
@@ -63,19 +37,21 @@ Target Languages
 gcc Ada
 -------
 
-[gcc|http://gcc.gnu.org/] に含まれるAdaコンパイラです。
+`gcc <http://gcc.gnu.org/>`_ に含まれるAdaコンパイラです。
 
 変換後のヘッダーは全てpackage Cの下に配置します。package C自体には、既定義の型(int等)やマクロ(cpp -dMで表示されるもの)が入ります。
 ディレクトリはパッケージの入れ子で表現します。
 
-examples:
+*ファイル名の変換例*
+
 - stdio.h -> C.stdio
 - sys/stat.h -> C.sys.unistd
 
-Adaの識別子にはアンダースコアをふたつ続けられないルールがあります。(もし私がコンパイラを書くなら規格のこの部分は無視したいと思います……)
+Adaの識別子にはアンダースコアをふたつ続けられないルールがあります。
 このため、アンダースコアがふたつ続いていた場合は、ひとつにしてしまいますが、もしそれで名前の衝突が起きる場合は、"q"に置き換えます。("q"はアルファベットの出現頻度で下から2番目。最下位は"z"ですが、zlibと混同しそうなため回避してます)
 
-examples:
+*識別子の変換例*
+
 - the__symbol -> the_symbol (the_symbolがない場合)
 - the__symbol -> theqqsymbol (the_symbolが既にある場合)
 
