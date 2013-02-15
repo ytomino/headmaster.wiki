@@ -90,12 +90,11 @@ Adaはstrong-typingのため、名前を付けずに使った型はそれぞれ�
 
 opaque type([!c;struct TAG;]の形でのみ宣言されて実体が無い型)は、unconstrainedかつ代入不可能な抽象型([!ada;type TAG (<>) is limited private;])になります。
 
----------
---------------------------
-------------------
-
 #pragma
 *******
+
+"headmaster"専用の#pragma群。
+`ソースツリーにもドキュメントを含めてます。 <https://github.com/ytomino/headmaster/blob/master/pragma.rst>`_
 
 type
 ++++
@@ -103,39 +102,41 @@ type
 変換先の言語での対応する型を指定します。
 既存のインターフェースライブラリと互換性を持たせるための#pragmaです。
 
-Syntax:
----- !c
-#pragma for TARGET-LANG type TYPE-NAME = "TARGET-LANG-TYPE"
-----
+Syntax ::
 
-Example:
----- !c
-#pragma for Ada type int = "Interfaces.C.int"
-#pragma for Ada type char * = "Interfaces.C.Strings.chars_ptr"
-----
+ #pragma for TARGET-LANG type TYPE-NAME = "TARGET-LANG-TYPE"
 
-この例では、[!c;int]に対応する方として[!ada;Interfaces.C.int]、[!c;char *]に対応する型として[!ada;Interfaces.C.Strings.chars_ptr]を使用します。(そのままですと[!c;int]は[!ada;Integer]を継承し、[!c;char *]は[!ada;access char]として新しく宣言されます)
+Example ::
+
+ #pragma for Ada type int = "Interfaces.C.int"
+ #pragma for Ada type char * = "Interfaces.C.Strings.chars_ptr"
+
+この例では、 ``int`` に対応する型として ``Interfaces.C.int`` 、 ``char *`` に対応する型として``Interfaces.C.Strings.chars_ptr`` を使用します。
+
+(そのままですと ``int`` は ``Integer`` を継承し、 ``char *`` は ``access char`` として新しく宣言されます)
+
+置き換えた型が元の型と同じように使えないと、コンパイルが通らなくなるかもです。
 
 overload
 ++++++++
 
 関数に(ABIに互換性がある範囲で)オーバーロードを追加します。
 
-Syntax:
----- !c
-#pragma for TARGET-LANG overload SPECIFIER-QUALIFIER-LIST DECLARATOR
-----
+Syntax ::
 
-Example:
----- !c
-#pragma for Ada overload void printf(char const *, char const *)
-#pragma for Ada overload void printf(char const *, int, int)
-----
+ #pragma for TARGET-LANG overload SPECIFIER-QUALIFIER-LIST DECLARATOR
+
+Example ::
+
+ #pragma for Ada overload void printf(char const *, char const *)
+ #pragma for Ada overload void printf(char const *, int, int)
 
 通常printfの返値はintですが、それをそのまま変換してしまうと、返値を無視できない言語では使いにく、(ターゲット言語に関数をオーバーロードする機能がある場合)返値をvoidとしたオーバーロードを追加できると便利です。
 また、可変長引数が使えない言語に向けて、明示的に取りうる引数のパターンを指定することもできます。
 また同じ関数でも、環境によってポインタの指す先にconstが付いていたりいなかったりすると、両方の環境に向けたコードを書くのが困難な場合があります。(C言語から使う分には警告だけで通すコンパイラがほとんどでしょうが……)
 そんな場合にシグネチャを揃えるためにも活用できます。
+
+あ、32ビットですと問題ないのですが、x86_64の呼び出し規約ですと可変長引数の関数と通常の関数は違いますので(raxに浮動小数点数の数が入る)、これ使っても呼べないです。
 
 include
 +++++++
@@ -144,17 +145,15 @@ include
 「このシンボルを使うときはこのファイルを#includeするべき」とされているファイルと実際にシンボルが宣言されているファイルが異なっている場合、ターゲット言語のモジュールシステムによっては#include(やD言語のpublic import)のような連鎖が行えず、シンボルが意図したモジュール経由で使用できない場合があります。
 この#pragmaは、あるヘッダーファイルの変換先モジュールに、他のヘッダーファイルで宣言されたシンボル(のエイリアス)を含めることができます。
 
-Syntax:
----- !c
-#pragma for TARGET "FILE1" include "FILE2"
-----
+Syntax ::
 
-Example:
----- !c
-#pragma for Ada "errno.h" include "sys/errno.h"
-----
+ #pragma for TARGET "FILE1" include "FILE2"
 
-Darwin(Mac OSX)では、"errno.h"は[!c;#include <sys/errno.h>]しているだけで、実際のエラーコードは"sys/errno.h"にあります。
+Example ::
+
+ #pragma for Ada "errno.h" include "sys/errno.h"
+
+Darwin(Mac OSX)では、"errno.h"は ``#include <sys/errno.h>`` しているだけで、実際のエラーコードは"sys/errno.h"にあります。
 勿論"errno.h"が直接エラーコードを宣言している環境も存在するため、このままではエラーコードを使うために参照しなければならないモジュールが環境ごとに変わってしまいます。
 この例では、"sys/errno.h"の内容を"errno.h"の変換先モジュールにも含めることで、どの環境でも"errno.h"の変換先モジュールにエラーコードが含まれるようにします。
 
@@ -164,6 +163,9 @@ Darwin(Mac OSX)では、"errno.h"は[!c;#include <sys/errno.h>]しているだ�
 monolithic_include
 ++++++++++++++++++
 
+#pragma includeと同じですが、対象のファイルを生成せずに完全に埋め込んでしまいます。
+
+循環参照を解決するための最終兵器。
 
 instance
 ++++++++
@@ -171,35 +173,31 @@ instance
 マクロ定義に型を与えます。
 関数マクロではオーバーロードもできます。
 
-Syntax:
----- !c
-#pragma instance SPECIFIER-QUALIFIER-LIST DECLARATOR'
-----
+Syntax ::
+
+ #pragma instance SPECIFIER-QUALIFIER-LIST DECLARATOR'
 
 マクロ展開を防ぐため、特別に文字列を用いて宣言してください。
 
-Example:
----- !c
-#define max(a, b) (((a) > (b)) ? (a) : (b))
-#pragma instance int "max"(int, int)
-#pragma instance float "max"(float, float)
-----
+Example ::
 
----------
-----------
+ #define max(a, b) (((a) > (b)) ? (a) : (b))
+ #pragma instance int "max"(int, int)
+ #pragma instance float "max"(float, float)
 
 Tutorial
 ********
 
 ...under construction...
 
-[./demo;iconv.hの変換例]
+`iconv.hやwindows.hの変換例をアップロードしてます。 <http://panathenaia.halfmoon.jp/alang/headmaster/demo/>`_ 
 
 Applications
 ************
 
-[http://github.com/ytomino;いくつかインターフェースライブラリをgithubに置いてます。]
-[http://panathenaia.halfmoon.jp/alang/ada/drake/;GNATランタイムを置き換えて遊んでたり……]
+https://github.com/ytomino によく使うライブラリのAda bindingをいくつか置いてます。
+
+各OSの主要ヘッダーファイルを丸ごと変換することによって、100% Adaを実現した `drake <https://github.com/ytomino/drake>`_ が今のところ"headmaster"最大の成果。
 
 上手く変換できない例
 ****************
