@@ -88,12 +88,12 @@ Adaはstrong-typingのため、名前を付けずに使った型はそれぞれ�
 ただし、関数の引数のポインタは、匿名のaccess型を使用します。(関数ポインタを除く)
 タグの付いていないenum/struct/unionには、enum_XXXXXXXX/struct_XXXXXXXX/union_XXXXXXXXといった形で名前が付けられます。
 
-opaque type([!c;struct TAG;]の形でのみ宣言されて実体が無い型)は、unconstrainedかつ代入不可能な抽象型([!ada;type TAG (<>) is limited private;])になります。
+opaque type (``struct TAG;`` の形でのみ宣言されて実体が無い型)は、unconstrainedかつ代入不可能な抽象型(``type TAG (<>) is limited private;``)になります。
 
 Command line options
 ********************
 
-`manpage形式で書いてます。 <https://github.com/ytomino/headmaster/blob/master/main/headmaster.1.rst>_`
+`manpage形式で書いてます。 <https://github.com/ytomino/headmaster/blob/master/main/headmaster.1.rst>`_
 
 #pragma
 *******
