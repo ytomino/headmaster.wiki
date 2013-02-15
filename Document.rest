@@ -235,7 +235,7 @@ Links
   ……と思ってたらDとか追加されてるし。
 
 `GNAT GPL Edition <http://libre.adacore.com/libre/tools/gnat-gpl-edition/>`_
-  これに含まれるgccは、 `-fdump-ada-specオプション <http://www.adacore.com/wp-content/files/auto_update/gnat-unw-docs/html/gnat_ugn_27.html>`_ を指定することで、C/C++のヘッダーファイルからAdaのspecを出力することができます。
+  これに含まれるgccは、 `-fdump-ada-specオプション <http://docs.adacore.com/gnat-unw-docs/html/gnat_ugn_29.html>`_ を指定することで、C/C++のヘッダーファイルからAdaのspecを出力することができます。
   ( `GNU本家 <http://gcc.gnu.org/>`_ には取り込まれていません)
   現時点では実用には耐えないと判断しました。将来的には私が"headmaster"に費やした労力は全て無駄だった……ということになるかもしれません……。
 
