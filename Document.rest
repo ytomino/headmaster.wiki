@@ -236,11 +236,11 @@ Links
 
 `C2Ada <http://c2ada.sourceforge.net/c2ada.html>`_
   headmasterに一番近い先達。
+  gccに-fdump-ada-specオプション(後述)が実装されたことで、開発が放棄された模様。
 
 `GNAT GPL Edition <http://libre.adacore.com/libre/tools/gnat-gpl-edition/>`_
   これに含まれるgccは、 `-fdump-ada-specオプション <http://docs.adacore.com/gnat-unw-docs/html/gnat_ugn_29.html>`_ を指定することで、C/C++のヘッダーファイルからAdaのspecを出力することができます。
-  ( `GNU本家 <http://gcc.gnu.org/>`_ には取り込まれていません)
-  現時点では実用には耐えないと判断しました。将来的には私が"headmaster"に費やした労力は全て無駄だった……ということになるかもしれません……。
+  環境差を吸収する手段等に欠けており、現時点では実用には耐えないと判断しました。将来的には私が"headmaster"に費やした労力は全て無駄だった……ということになるかもしれません……。
 
 `CIL <http://kerneis.github.com/cil/>`_
   C言語を解析するライブラリ。
