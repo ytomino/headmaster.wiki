@@ -234,6 +234,9 @@ Links
   これのみCライブラリを直接呼び出せるネイティブランゲージ。他はスクリプト言語だったりVM向けだったり
   ……と思ってたらDとか追加されてるし。
 
+`C2Ada <http://c2ada.sourceforge.net/c2ada.html>`_
+  headmasterに一番近い先達。
+
 `GNAT GPL Edition <http://libre.adacore.com/libre/tools/gnat-gpl-edition/>`_
   これに含まれるgccは、 `-fdump-ada-specオプション <http://docs.adacore.com/gnat-unw-docs/html/gnat_ugn_29.html>`_ を指定することで、C/C++のヘッダーファイルからAdaのspecを出力することができます。
   ( `GNU本家 <http://gcc.gnu.org/>`_ には取り込まれていません)
