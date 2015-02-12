@@ -2,5 +2,5 @@ Welcome to the headmaster wiki!
 
 * [[Document]]
 * [[Macro typology]]
-* [[extern inline]]
+* [[Using extern inline]]
 * [[ChangeLog]]
