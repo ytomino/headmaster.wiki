@@ -75,13 +75,13 @@ inline展開するか、同じオブジェクトファイルにある実体を�
 
 .. code-block:: c
 
- inline DOUBLE(int x){ return x * 2; }
+ inline int DOUBLE(int x){ return x * 2; }
 
 **lib.c**
 
 .. code-block:: c
 
- extern inline DOUBLE(int x); /* ここに外部から参照可能な実体を作る */
+ extern inline int DOUBLE(int x); /* ここに外部から参照可能な実体を作る */
 
 **use.c**
 
@@ -90,7 +90,7 @@ inline展開するか、同じオブジェクトファイルにある実体を�
  #include "lib.h"
  
  int main(){
-   int n = DOUBLE(2); /* inline展開されるか、lib.cのシンボルを呼び出すかどちらか */
+   int n = DOUBLE(2); /* 展開されるか、lib.cのシンボルを呼び出すかどちらか */
    ...
  }
 
