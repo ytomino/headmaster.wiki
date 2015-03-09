@@ -168,7 +168,9 @@ Tutorial
 
 ...under construction...
 
-`iconv.hやwindows.hの変換例をアップロードしてます。 <http://panathenaia.halfmoon.jp/alang/headmaster/demo/>`_ 
+`iconv.hの変換例をアップロードしてます。 <http://panathenaia.halfmoon.jp/alang/headmaster/demo/>`_ 
+
+`windows.hの変換例。 <https://gist.github.com/ytomino/0d13ed4cec5114630a79>`_
 
 Applications
 ************
