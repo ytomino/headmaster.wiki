@@ -130,4 +130,6 @@ gccの意味の時は、 ``__GNUC_GNU_INLINE__`` が、C99の意味の時は ``_
 謝辞
 ======
 
-Thanks to `@tnozaki <https://twitter.com/tnozaki>`_.
+Thanks to `@tnozaki <https://twitter.com/tnozaki>`_. [#]_
+
+.. [#] 追記: tnozaki先生がツイートをまとめてくださいました。http://togetter.com/li/973289
