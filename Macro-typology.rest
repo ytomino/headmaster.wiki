@@ -420,6 +420,22 @@ static assert
 
 中身はなんでもいいんですが、要するに0を渡したらコンパイルエラーになるコードですね。
 
+static assert (メッセージ付き)
+++++++++++++++++++++++++++++
+
+glibcの<sys/sysmacros.h>から抜粋。 ::
+
+ #define __SYSMACROS_DM(symbol) __SYSMACROS_DM1 \
+  (In the GNU C Library, #symbol is defined\n\
+   by <sys/sysmacros.h>. For historical compatibility, it is\n\
+   currently defined by <sys/types.h> as well, but we plan to\n\
+   remove this soon.  To use #symbol, include <sys/sysmacros.h>\n\
+   directly.  If you did not intend to use a system-defined macro\n\
+   #symbol, you should undefine it after including <sys/types.h>.)
+
+任意のエラーメッセージを出力するために\\nをリテラルの外に書いています。そんなに世の中が憎いのですかって感じですね。末期症状です。
+素直に_Static_assertを使いましょう。
+
 tgmath.h
 ++++++++
 
