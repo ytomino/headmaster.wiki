@@ -241,10 +241,10 @@ Links
   これに含まれるgccは、 `-fdump-ada-specオプション <http://docs.adacore.com/gnat-unw-docs/html/gnat_ugn_29.html>`_ を指定することで、C/C++のヘッダーファイルからAdaのspecを出力することができます。
   環境差を吸収する手段等に欠けており、現時点では実用には耐えないと判断しました。将来的には私が"headmaster"に費やした労力は全て無駄だった……ということになるかもしれません……。
 
-`CIL <http://kerneis.github.com/cil/>`_
+`CIL <https://cil-project.github.io/cil/>`_
   C言語を解析するライブラリ。
   "headmaster"ではトランスレータの都合上CILを使うことはしませんでしたが、優れたツールです。
-  `Who Says C is Simple? <http://kerneis.github.com/cil/doc/html/cil/cil016.html>`_ は必読。
+  `Who Says C is Simple? <https://people.eecs.berkeley.edu/~necula/cil/cil016.html>`_ は必読。
 
 Cプリプロセッサ
 +++++++++++++
