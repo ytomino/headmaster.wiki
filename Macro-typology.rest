@@ -165,7 +165,7 @@ inlineの代わり(式)
 
 ::
 
- #define offsetof(T, FIELD) ((char *)&((*T)0)->FIELD - (char *)0)
+ #define offsetof(T, FIELD) ((char *)&((T *)0)->FIELD - (char *)0)
 
 offsetofが典型ですが、バリエーションもいくつかあります。
 トリックめいてますが仕方ないのでしょうか。
@@ -419,6 +419,7 @@ static assert
  #define static_assert(a) typedef int SA##__LINE__ [a ? 1 : -1];
 
 中身はなんでもいいんですが、要するに0を渡したらコンパイルエラーになるコードですね。
+C11からは_Static_assertが使えます。
 
 static assert (メッセージ付き)
 ++++++++++++++++++++++++++++
